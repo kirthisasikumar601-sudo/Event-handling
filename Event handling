@@ -1,0 +1,30 @@
+import java.applet.Applet;
+import java.awt.*;
+import java.awt.event.*;
+
+/*
+<applet code="EventApplet" width=300 height=200>
+</applet>
+*/
+
+public class EventApplet extends Applet implements ActionListener {
+
+    Button btn;
+    String msg = "";
+
+    public void init() {
+        btn = new Button("Click Me");
+        add(btn);
+
+        btn.addActionListener(this);  // Register event
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        msg = "Button Clicked!";
+        repaint();   // Refresh applet
+    }
+
+    public void paint(Graphics g) {
+        g.drawString(msg, 100, 100);
+    }
+}
